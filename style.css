@@ -1,0 +1,262 @@
+/* ========================================= */
+/* RESET GLOBAL                              */
+/* ========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth; /* Rolagem suave para as seções */
+}
+
+/* ========================================= */
+/* NAVBAR (MENU SUPERIOR)                    */
+/* ========================================= */
+
+nav {
+    background-color: #1a1a1a; /* Cor de fundo escura para o menu */
+    padding: 20px 0; /* Espaçamento em cima e embaixo */
+}
+
+nav ul {
+    display: flex;
+    justify-content: center; /* Centraliza os links no meio da tela */
+    gap: 40px; /* Dá um respiro excelente entre um link e outro */
+    list-style: none; /* Remove qualquer bolinha que possa aparecer */
+    scroll-behavior: smooth; /* Rolagem suave para as seções */
+}
+
+nav a {
+    text-decoration: none; /* Remove o sublinhado azul padrão do HTML */
+    outline: none;         /* MÁGICA: Remove o retângulo laranja/azul ao clicar! */
+    color: #e0e0e0;        /* Cor do texto puxada pro branco */
+    font-size: 18px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px; /* Espaço entre o ícone e a palavra */
+    transition: 0.3s ease;
+    scroll-behavior: smooth; /* Rolagem suave para as seções */
+}
+
+/* Efeito ao passar o mouse por cima do link */
+nav a:hover {
+    color: #ffb800; /* Fica amarelo combinando com o botão da capa */
+}
+/* ========================================= */
+/* CAPA PRINCIPAL (HERO SECTION)             */
+/* ========================================= */
+.capa {
+    /* 1. A mágica do overlay: um gradiente preto com 70% de opacidade (0.7) sobre a imagem */
+    background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('imagens/head.jpg');
+    background-size: cover;      /* Faz a imagem preencher todo o espaço sem achatar */
+    background-position: center; /* Mantém o foco no meio da foto */
+    
+    height: 70vh; /* A capa vai ocupar 70% da altura da tela de quem acessar */
+    
+    /* 2. Flexbox para jogar o texto e o botão exatamente para o meio */
+    display: flex;
+    flex-direction: column; /* Coloca um elemento embaixo do outro */
+    justify-content: center; /* Centraliza no eixo vertical */
+    align-items: center;     /* Centraliza no eixo horizontal */
+    
+    text-align: center;
+    color: white;
+  
+}
+
+/* ========================================= */
+/* ESTILOS DOS TEXTOS E BOTÃO DA CAPA        */
+/* ========================================= */
+.capa h1 {
+    font-size: 54px;
+    margin-bottom: 10px;
+    font-weight: 100;
+}
+
+.capa p {
+    font-size: 1.5rem;
+    margin-top: 1.5rem;
+    margin-bottom:1.5rem;
+    color: #e0e0e0;
+}
+
+.btn-vercardapio {
+    background-color: #ffb800; /* Um amarelo clássico de pizzaria/fast food */
+    color: #1a1a1a;
+    border: none;
+    padding: 15px 35px;
+    font-size: 16px;
+    font-weight: 700;
+    border-radius: 8px; /* Cantos arredondados */
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.btn-vercardapio:hover {
+    background-color: #e6a600; /* Escurece um pouco ao passar o mouse */
+    transform: scale(1.05);
+    box-shadow: #e0e0e0 0px 4px 15px; /* Sombra leve para dar um destaque */
+}
+
+#btn-link {
+    color: #1a1a1a; /* Herda a cor do botão */
+    text-decoration: none; /* Remove o sublinhado do link */
+}
+
+h2{
+    display: flex;
+    align-items: center;   
+    gap: 20px; /* Espaço entre o ícone e o texto */
+    justify-content: center;
+    margin: 50px;
+    font-size: 32px;
+}
+
+/* ========================================= */
+/* SEÇÃO PRINCIPAL DO CARDÁPIO               */
+/* ========================================= */
+.cardapio {
+    background-color: #ffffff;
+    padding: 80px 20px;
+    text-align: left;
+}
+
+/* Título Geral (O "Cardápio" com o ícone) */
+.cardapio > h2 {
+    font-size: 36px;
+    color: #1a1a1a;
+    margin-bottom: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.cardapio > h2 i {
+    color: #ffb800; /* Ícone da pizza em amarelo */
+}
+
+/* ========================================= */
+/* GRADE DE PIZZAS (A MÁGICA DO FLEXBOX)     */
+/* ========================================= */
+.grid-cardapio {
+    display: flex;
+    flex-wrap: wrap; /* É isso aqui que joga a pizza para a linha de baixo! */
+    justify-content: center; /* Centraliza todas as colunas no meio da tela */
+    gap: 30px; /* Espaço exato de respiro entre as pizzas */
+    max-width: 1100px; /* Limita a largura para não espalhar demais num monitor grande */
+    margin: 0 auto;
+}
+
+/* ========================================= */
+/* O DESIGN DO CARD (A CAIXINHA)             */
+/* ========================================= */
+.card {
+    background-color: #d1d0d0; /* Fundo cinza bem claro, igual ao modelo */
+    border-radius: 12px; /* Cantos arredondados */
+    width: 320px; /* Largura fixa. Vão caber 3 por linha em telas normais */
+    overflow: hidden; /* Corta as pontas quadradas da foto para respeitar a borda redonda */
+    text-align: left;
+    box-shadow: 0 4px 12px -4px rgba(0, 0, 0, 0.5); /* Sombra elegante */
+    transition: 0.3s ease;
+}
+
+/* Efeito Premium de flutuar ao passar o mouse */
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* ========================================= */
+/* CONTEÚDO DO CARD (FOTO E TEXTOS)          */
+/* ========================================= */
+.card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover; /* Encaixa a foto perfeitamente sem achatar ou esticar */
+}
+
+/* O título da pizza (usando a sua classe!) */
+.card .pizzas {
+    font-size: 20px;
+    color: #1a1a1a;
+    padding: 20px 20px 10px 20px; /* Dá espaço em cima e dos lados */
+    margin: 0;
+    text-align: left;
+}
+
+/* A descrição dos ingredientes */
+.card p {
+    font-size: 14px;
+    color: #555555; /* Cinza escuro para facilitar a leitura */
+    line-height: 1.5; /* Aumenta o espaço entre as linhas do texto */
+    padding: 0 20px 25px 20px; /* Espaço embaixo e dos lados */
+    text-align: left;
+}
+
+.sobre-nos {
+    background-color: #f5f5f5;
+    padding: 80px 20px;
+    text-align: center;
+    color: #f5f5f5;
+    background-image: linear-gradient(to bottom,
+     rgba(0, 0, 0,0)0%,
+     rgba(0, 0, 0,0.8)100%), url(imagens/sobre-nos.jpg);  
+    background-size: cover;
+    background-position: center; 
+}
+
+.contato p {
+    
+    align-items: left;
+    font-size: .9rem;
+    justify-content: center;
+    display: inline-block;
+    margin: 1.5rem;
+}
+
+footer {
+    background-color: #1a1a1a;
+    color: #ffb800;
+    text-align: center;
+    padding: 10px 0;
+    margin-top: 50px;
+}
+
+#email a {
+    color: #ffb800;
+    text-decoration: none;
+}
+
+
+/* ========================================= */
+/* RESPONSIVIDADE (CELULARES E TABLETS)      */
+/* ========================================= */
+@media (max-width: 768px) {
+    
+    /* 1. Ajustando a Navbar */
+    nav ul {
+        flex-direction: column; /* Empilha os links de cima para baixo */
+        gap: 1.5rem;            /* Reduz o espaço entre eles */
+        padding: 1rem 0;
+    }
+
+    /* 2. Reduzindo os Textos da Capa */
+    .capa h1 {
+        font-size: 2.5rem;      /* Título menor para caber na tela */
+        padding: 0 1rem;
+    }
+
+    .capa p {
+        font-size: 1.1rem;
+    }
+    
+    /* 3. Ajustando o botão */
+    .btn-vercardapio {
+        padding: 10px 25px;     /* Botão um pouco mais compacto */
+    }
+}
